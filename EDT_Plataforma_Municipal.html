@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDT — Plataforma Digital Municipal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07111f;
+    --surface: #0e1f35;
+    --surface2: #142944;
+    --border: #1e3a5f;
+    --text: #e2eaf5;
+    --muted: #6b8aaa;
+    --c1: #f59e0b;   /* Incidencias - amber */
+    --c2: #10b981;   /* Pagos - emerald */
+    --c3: #3b82f6;   /* Solicitudes - blue */
+    --c4: #a855f7;   /* Seguimiento - purple */
+    --c1-dim: #f59e0b22;
+    --c2-dim: #10b98122;
+    --c3-dim: #3b82f622;
+    --c4-dim: #a855f722;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #071829 0%, #0e2845 60%, #0a1f38 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff12;
+    border: 1px solid #ffffff22;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    width: fit-content;
+    margin-bottom: 6px;
+  }
+
+  .badge::before { content:''; width:6px; height:6px; background:#10b981; border-radius:50%; display:inline-block; animation: pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  h1 span {
+    background: linear-gradient(90deg, #3b82f6, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Stats row */
+  .stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    background: #ffffff08;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 18px;
+    text-align: center;
+    min-width: 80px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-top: 3px;
+  }
+
+  /* ── Toolbar ── */
+  .toolbar {
+    max-width: 1400px;
+    margin: 24px auto 0;
+    padding: 0 40px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 360px;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  input[type=search] {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px 9px 38px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  input[type=search]:focus { border-color: #3b82f6; }
+  input[type=search]::placeholder { color: var(--muted); }
+
+  .btn-group { display: flex; gap: 8px; }
+
+  .btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .18s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover { background: var(--surface2); border-color: #3b82f680; }
+
+  .btn.active {
+    background: #3b82f620;
+    border-color: #3b82f6;
+    color: #60a5fa;
+  }
+
+  /* ── Legend ── */
+  .legend {
+    max-width: 1400px;
+    margin: 16px auto 0;
+    padding: 0 40px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all .18s;
+  }
+
+  .leg-item:hover { background: #ffffff08; }
+  .leg-item.active { border-color: var(--color); background: color-mix(in srgb, var(--color) 10%, transparent); color: var(--color); }
+
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color); flex-shrink: 0; }
+
+  /* ── Tree ── */
+  .tree-container {
+    max-width: 1400px;
+    margin: 24px auto 60px;
+    padding: 0 40px;
+  }
+
+  /* Root node */
+  .root-node {
+    background: linear-gradient(135deg, var(--surface) 0%, #142038 100%);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 4px;
+    position: relative;
+  }
+
+  .root-node::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: var(--border);
+    transform: translateX(-50%);
+  }
+
+  .root-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .root-info { flex: 1; }
+  .root-code { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .root-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: #fff; }
+
+  /* Branches */
+  .branches {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-left: 0;
+    padding-top: 20px;
+    position: relative;
+  }
+
+  /* Tree node */
+  .node-wrap {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .node-wrap.hidden { display: none; }
+
+  /* Connector lines */
+  .node-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .connector .vert { flex: 1; width: 2px; background: var(--border); margin: 0 auto; }
+  .connector .horiz { width: 100%; height: 2px; background: var(--border); margin-top: 20px; }
+  .connector.last .vert.bottom { display: none; }
+
+  /* Node card */
+  .node-card {
+    flex: 1;
+    margin: 4px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+    transition: all .2s;
+  }
+
+  .node-card:hover { border-color: var(--accent, var(--border)); box-shadow: 0 4px 20px #00000040; }
+
+  .node-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  .node-header::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent, transparent);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .node-code {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    min-width: 48px;
+    text-align: center;
+  }
+
+  .node-name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .node-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .level-badge {
+    font-size: 10px;
+    color: var(--muted);
+    background: #ffffff08;
+    border-radius: 4px;
+    padding: 2px 7px;
+  }
+
+  .toggle-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #ffffff0a;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+
+  .node-card.open .toggle-btn { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); border-color: var(--accent); }
+  .node-card.leaf .toggle-btn { display: none; }
+
+  .node-desc {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 0 16px 12px 16px;
+    padding-left: 40px;
+    line-height: 1.5;
+    display: none;
+  }
+
+  .node-card.open .node-desc { display: block; }
+
+  /* Children container */
+  .node-children {
+    display: none;
+    padding-left: 40px;
+  }
+
+  .node-card.open + .node-children { display: flex; flex-direction: column; }
+
+  /* Level styles */
+  .lvl-1 { --indent: 0px; }
+  .lvl-2 { --indent: 40px; }
+  .lvl-3 .node-card { background: #0a1826; }
+  .lvl-4 .node-card { background: #08141f; border-style: dashed; }
+  .lvl-4 .node-name { font-size: 13px; color: #b0c4dc; }
+  .lvl-4 .node-code { font-size: 9px; }
+
+  /* Highlight search */
+  .highlight { background: #f59e0b40; border-radius: 2px; color: #fcd34d; }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    header, .toolbar, .legend, .tree-container { padding-left: 16px; padding-right: 16px; }
+    .header-inner { flex-direction: column; }
+    .stats { width: 100%; }
+  }
+
+  /* Animations */
+  .node-wrap { animation: fadeIn .3s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* Expand all toggle icon */
+  .chevron {
+    transition: transform .2s;
+    display: inline-block;
+  }
+  .node-card.open .chevron { transform: rotate(90deg); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <div class="badge">Estructura de Desglose del Trabajo</div>
+      <h1>Plataforma Digital para la <span>Municipalidad</span></h1>
+      <p class="subtitle">EDT/WBS · 5 niveles de desglose · Tecnológico de Costa Rica</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" style="color:#f59e0b">4</div><div class="stat-label">Módulos</div></div>
+      <div class="stat"><div class="stat-num" style="color:#10b981">12</div><div class="stat-label">Submódulos</div></div>
+      <div class="stat"><div class="stat-num" style="color:#3b82f6">36</div><div class="stat-label">Componentes</div></div>
+      <div class="stat"><div class="stat-num" style="color:#a855f7">72</div><div class="stat-label">Paquetes</div></div>
+      <div class="stat"><div class="stat-num" style="color:#e2eaf5">5</div><div class="stat-label">Niveles</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="search" id="searchInput" placeholder="Buscar entregable..." oninput="handleSearch(this.value)">
+  </div>
+  <div class="btn-group">
+    <button class="btn" onclick="expandAll()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      Expandir todo
+    </button>
+    <button class="btn" onclick="collapseAll()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+      Colapsar todo
+    </button>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="leg-item" style="--color:#f59e0b" onclick="filterBranch(1,this)">
+    <div class="leg-dot"></div> 1 · Incidencias Urbanas
+  </div>
+  <div class="leg-item" style="--color:#10b981" onclick="filterBranch(2,this)">
+    <div class="leg-dot"></div> 2 · Pagos Municipales
+  </div>
+  <div class="leg-item" style="--color:#3b82f6" onclick="filterBranch(3,this)">
+    <div class="leg-dot"></div> 3 · Solicitudes Formales
+  </div>
+  <div class="leg-item" style="--color:#a855f7" onclick="filterBranch(4,this)">
+    <div class="leg-dot"></div> 4 · Seguimiento
+  </div>
+</div>
+
+<div class="tree-container">
+
+  <!-- ROOT -->
+  <div class="root-node">
+    <div class="root-icon">🏛️</div>
+    <div class="root-info">
+      <div class="root-code">0 · Nivel raíz</div>
+      <div class="root-name">Plataforma Digital Municipal</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);text-align:right;line-height:1.6">
+      EDT completa · 5 niveles<br>
+      <span style="color:#3b82f6">4 entregas principales</span>
+    </div>
+  </div>
+
+  <!-- BRANCHES -->
+  <div class="branches" id="treeRoot"></div>
+
+</div>
+
+<script>
+// ── Data ──────────────────────────────────────────────────────────────────────
+const wbsData = [
+  {
+    code:"1", name:"Reportar Incidencias Urbanas", accent:"#f59e0b", branch:1,
+    desc:"Permite a los ciudadanos reportar problemas en el espacio público (baches, alumbrado, vandalismo, etc.) con evidencia geolocada y seguimiento.",
+    children:[
+      {
+        code:"1.1", name:"Módulo de Registro de Suceso",
+        desc:"Captura la información principal del evento urbano: qué ocurrió, cuándo y la naturaleza del problema.",
+        children:[
+          {
+            code:"1.1.1", name:"Clasificación de Tipo de Incidencia",
+            desc:"Permite al ciudadano identificar la categoría del problema de forma estandarizada para facilitar el despacho al departamento correcto.",
+            children:[
+              { code:"1.1.1.1", name:"Catálogo de tipos predefinidos", desc:"Lista curada por la municipalidad: baches, luminarias, alcantarillas, grafiti, basura ilegal, etc." },
+              { code:"1.1.1.2", name:"Opción de tipo personalizado", desc:"Campo libre con validación para reportes que no encajan en categorías existentes, con revisión manual posterior." }
+            ]
+          },
+          {
+            code:"1.1.2", name:"Descripción del Evento",
+            desc:"Campo narrativo donde el reportante detalla el incidente con contexto adicional no capturado por los campos estructurados.",
+            children:[
+              { code:"1.1.2.1", name:"Editor de texto con validación", desc:"Mínimo 30 caracteres, máximo 500, con alerta en tiempo real si se supera el límite." },
+              { code:"1.1.2.2", name:"Contador de caracteres en tiempo real", desc:"Indicador visual progresivo que guía al usuario y mejora la calidad del reporte." }
+            ]
+          },
+          {
+            code:"1.1.3", name:"Geolocalización del Incidente",
+            desc:"Asegura que la municipalidad pueda ubicar físicamente el problema para despachar al equipo correcto.",
+            children:[
+              { code:"1.1.3.1", name:"Integración con mapa interactivo", desc:"API de Google Maps/OpenStreetMap con pin arrastrable sobre el mapa cantonal." },
+              { code:"1.1.3.2", name:"Ingreso manual de dirección", desc:"Campos de provincia/cantón/distrito más referencia textual para ciudadanos sin GPS." }
+            ]
+          }
+        ]
+      },
+      {
+        code:"1.2", name:"Módulo de Registro de Evidencias",
+        desc:"Centraliza la carga de archivos adjuntos que respaldan el reporte (fotos, videos, documentos).",
+        children:[
+          {
+            code:"1.2.1", name:"Carga de Fotos y Videos",
+            desc:"Interfaz de carga multimedia con compresión inteligente para no saturar el servidor.",
+            children:[
+              { code:"1.2.1.1", name:"Compresión automática de archivos", desc:"Reduce imágenes a máx. 2 MB sin pérdida perceptible antes del envío al servidor." },
+              { code:"1.2.1.2", name:"Vista previa antes del envío", desc:"Miniatura editable que permite al usuario eliminar o reemplazar archivos antes de confirmar." }
+            ]
+          },
+          {
+            code:"1.2.2", name:"Adjuntar Documentos",
+            desc:"Permite documentación complementaria como cartas de vecinos o peritos.",
+            children:[
+              { code:"1.2.2.1", name:"Soporte PDF y Word", desc:"Aceptación de .pdf, .docx y .doc hasta 10 MB por archivo con validación MIME." },
+              { code:"1.2.2.2", name:"Verificación de integridad del archivo", desc:"Hash SHA-256 calculado en cliente para detectar archivos corruptos antes del upload." }
+            ]
+          },
+          {
+            code:"1.2.3", name:"Validación de Archivos",
+            desc:"Capa de seguridad que filtra archivos maliciosos o fuera de especificación.",
+            children:[
+              { code:"1.2.3.1", name:"Control de tamaño máximo permitido", desc:"Límite de 25 MB por reporte completo con barra de progreso de uso." },
+              { code:"1.2.3.2", name:"Whitelist de tipos de archivo aceptados", desc:"Solo jpg, png, mp4, pdf, docx. Archivos ejecutables bloqueados automáticamente." }
+            ]
+          }
+        ]
+      },
+      {
+        code:"1.3", name:"Módulo de Registro de Involucrados",
+        desc:"Registra quiénes están relacionados con la incidencia: reportante, testigos y responsable municipal asignado.",
+        children:[
+          {
+            code:"1.3.1", name:"Datos del Reportante",
+            desc:"Captura la identidad del ciudadano para seguimiento y comunicación de resolución.",
+            children:[
+              { code:"1.3.1.1", name:"Formulario de identificación ciudadana", desc:"Nombre, cédula (validada contra Tribunal Supremo de Elecciones), correo y teléfono." },
+              { code:"1.3.1.2", name:"Opción de reporte anónimo", desc:"Modo que oculta identidad del reportante internamente; reduce barrera de participación ciudadana." }
+            ]
+          },
+          {
+            code:"1.3.2", name:"Registro de Testigos",
+            desc:"Campo opcional para capturar contactos de personas que corroboran el incidente.",
+            children:[
+              { code:"1.3.2.1", name:"Captura de contactos secundarios", desc:"Hasta 3 testigos con nombre y correo; usados solo si la municipalidad requiere verificación." },
+              { code:"1.3.2.2", name:"Consentimiento de datos personales", desc:"Checkbox de consentimiento informado cumpliendo Ley 8968 de Protección de Datos de Costa Rica." }
+            ]
+          },
+          {
+            code:"1.3.3", name:"Asignación de Responsable Municipal",
+            desc:"Ruteo automático del reporte al departamento y funcionario correspondiente.",
+            children:[
+              { code:"1.3.3.1", name:"Selección de departamento responsable", desc:"Motor de reglas que mapea tipo de incidencia → departamento (Vías, Alumbrado, Ambiental, etc.)." },
+              { code:"1.3.3.2", name:"Notificación automática al responsable", desc:"Email y alerta en plataforma al funcionario asignado con enlace directo al reporte." }
+            ]
+          }
+        ]
+      },
+      {
+        code:"1.4", name:"Módulo de Registro de Fecha",
+        desc:"Gestiona los timestamps del ciclo de vida del reporte para trazabilidad y cumplimiento de SLA.",
+        children:[
+          {
+            code:"1.4.1", name:"Fecha/Hora del Incidente",
+            desc:"Captura cuándo ocurrió realmente el problema, que puede diferir del momento del reporte.",
+            children:[
+              { code:"1.4.1.1", name:"Selector de fecha y hora con calendario", desc:"DateTimePicker con zona horaria Costa Rica (GMT-6) fija para consistencia en registros." },
+              { code:"1.4.1.2", name:"Validación de fecha no futura", desc:"Bloqueo de fechas posteriores a hoy; advertencia si la fecha es más de 30 días anterior." }
+            ]
+          },
+          {
+            code:"1.4.2", name:"Fecha/Hora del Reporte",
+            desc:"Timestamp automático del sistema al momento de envío, no editable por el usuario.",
+            children:[
+              { code:"1.4.2.1", name:"Timestamp automático del sistema", desc:"Generado en servidor (UTC) al recibir el POST, almacenado en base de datos para auditoría." },
+              { code:"1.4.2.2", name:"Registro en zona horaria oficial", desc:"Conversión y display a GMT-6 en todas las vistas; UTC almacenado en backend." }
+            ]
+          },
+          {
+            code:"1.4.3", name:"Control de SLA",
+            desc:"Asegura que los reportes se atiendan dentro de los plazos municipales establecidos.",
+            children:[
+              { code:"1.4.3.1", name:"Cálculo automático de plazo de atención", desc:"Basado en tipo de incidencia (urgente: 24h, normal: 72h, estética: 7d) desde timestamp de creación." },
+              { code:"1.4.3.2", name:"Alerta de vencimiento de SLA", desc:"Notificación push y email a supervisor cuando quedan menos de 4 horas para vencer el plazo." }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    code:"2", name:"Realizar Pagos de Servicios Municipales", accent:"#10b981", branch:2,
+    desc:"Concentra en un solo portal los pagos de los servicios públicos que administra o intermedia la municipalidad, eliminando colas presenciales.",
+    children:[
+      {
+        code:"2.1", name:"Módulo de Pago de Agua",
+        desc:"Integración con el ente operador de agua (AyA/ESPH según cantón) para consulta y pago de deuda hídrica.",
+        children:[
+          {
+            code:"2.1.1", name:"Consulta de Saldo Pendiente",
+            desc:"Conexión en tiempo real con el sistema del operador para obtener saldo exacto del abonado.",
+            children:[
+              { code:"2.1.1.1", name:"Integración con sistema ESPH/AyA", desc:"API REST o WS SOAP según disponibilidad del operador; fallback a scraping supervisado." },
+              { code:"2.1.1.2", name:"Visualización de consumo histórico", desc:"Gráfica de barras de últimos 6 meses en m³ para que el usuario detecte anomalías." }
+            ]
+          },
+          {
+            code:"2.1.2", name:"Generación de Orden de Pago",
+            desc:"Creación de la transacción pendiente con monto exacto, incluyendo recargos por mora.",
+            children:[
+              { code:"2.1.2.1", name:"Cálculo de monto total con multas", desc:"Lógica de intereses moratorios según Reglamento del Servicio de Agua Potable vigente." },
+              { code:"2.1.2.2", name:"Selección de período a cancelar", desc:"Si el usuario tiene múltiples meses vencidos, puede elegir cuáles pagar en esta transacción." }
+            ]
+          },
+          {
+            code:"2.1.3", name:"Confirmación y Comprobante",
+            desc:"Cierre seguro de la transacción y entrega de respaldo oficial al usuario.",
+            children:[
+              { code:"2.1.3.1", name:"Envío de comprobante por correo", desc:"Email automático con PDF adjunto firmado digitalmente al correo registrado del abonado." },
+              { code:"2.1.3.2", name:"Descarga de recibo en PDF", desc:"Recibo descargable desde la plataforma por 12 meses; incluye código QR de verificación." }
+            ]
+          }
+        ]
+      },
+      {
+        code:"2.2", name:"Módulo de Pago de Electricidad",
+        desc:"Integración con ICE o CNFL según zona geográfica para pago de factura eléctrica.",
+        children:[
+          {
+            code:"2.2.1", name:"Consulta de Saldo Pendiente",
+            desc:"Obtención de la factura vigente del abonado desde el sistema de la distribuidora.",
+            children:[
+              { code:"2.2.1.1", name:"Integración con ICE/CNFL", desc:"Autenticación OAuth2 con las APIs de la distribuidora eléctrica zonal del cantón." },
+              { code:"2.2.1.2", name:"Desglose de cargos por tarifa", desc:"Visualización de energía consumida (kWh), cargo por demanda, alumbrado público y IVA." }
+            ]
+          },
+          {
+            code:"2.2.2", name:"Generación de Orden de Pago",
+            desc:"Construcción de la transacción con validación de montos y aplicación de tasas municipales.",
+            children:[
+              { code:"2.2.2.1", name:"Cálculo con impuestos municipales", desc:"Incorporación del cargo de alumbrado público municipal separado de la tarifa de la distribuidora." },
+              { code:"2.2.2.2", name:"Pago parcial o total", desc:"Opción de abonar monto mínimo para mantener servicio activo cuando la deuda supera capacidad." }
+            ]
+          },
+          {
+            code:"2.2.3", name:"Confirmación y Comprobante",
+            desc:"Cierre de transacción con respaldo válido ante la distribuidora y la municipalidad.",
+            children:[
+              { code:"2.2.3.1", name:"Envío de comprobante por correo", desc:"PDF con sello digital del ente pagador y referencia de transacción SINPE." },
+              { code:"2.2.3.2", name:"Integración con Hacienda Digital", desc:"Reporte automático a Tributación Digital (Hacienda CR) para facturas electrónicas." }
+            ]
+          }
+        ]
+      },
+      {
+        code:"2.3", name:"Módulo de Otros Pagos",
+        desc:"Agrupa el resto de cobros municipales: patentes, impuesto de bienes inmuebles, tasas de recolección, etc.",
+        children:[
+          {
+            code:"2.3.1", name:"Listado de Servicios Disponibles",
+            desc:"Directorio dinámico de todos los cobros que puede recibir la municipalidad.",
+            children:[
+              { code:"2.3.1.1", name:"Catálogo dinámico de servicios", desc:"Administrable desde panel CMS: la municipalidad activa/desactiva cobros sin programación." },
+              { code:"2.3.1.2", name:"Búsqueda y filtros de servicio", desc:"Búsqueda por nombre o código de cobro; filtros por categoría (impuesto, tasa, permiso)." }
+            ]
+          },
+          {
+            code:"2.3.2", name:"Selección Múltiple de Pagos",
+            desc:"Carrito de compras adaptado al contexto municipal para pagar varias deudas en una sola sesión.",
+            children:[
+              { code:"2.3.2.1", name:"Carrito de cobros municipales", desc:"Selección acumulativa de servicios con subtotal dinámico en colones." },
+              { code:"2.3.2.2", name:"Resumen consolidado de deuda", desc:"Vista previa detallada antes de proceder: servicio, período, monto y recargos." }
+            ]
+          },
+          {
+            code:"2.3.3", name:"Resumen y Confirmación Total",
+            desc:"Pasarela de pago segura y notificación multicanal del resultado de la transacción.",
+            children:[
+              { code:"2.3.3.1", name:"Pasarela de pago segura (SINPE/tarjeta)", desc:"Integración con SINPE Móvil, tarjetas Visa/MC vía procesador certificado PCI-DSS." },
+              { code:"2.3.3.2", name:"Notificación de transacción exitosa", desc:"Push notification + email inmediato con estado Aprobada/Rechazada y número de autorización." }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    code:"3", name:"Enviar Solicitudes Formales", accent:"#3b82f6", branch:3,
+    desc:"Canal digital unificado para tramitar permisos ante la municipalidad, reemplazando visitas presenciales con un sistema trazable.",
+    children:[
+      {
+        code:"3.1", name:"Solicitud de Permisos Recreativos",
+        desc:"Trámite para eventos temporales en espacios públicos: conciertos, ferias, deportes, actividades culturales.",
+        children:[
+          {
+            code:"3.1.1", name:"Formulario de Solicitud",
+            desc:"Formulario dinámico que adapta sus campos según el tipo específico de evento recreativo.",
+            children:[
+              { code:"3.1.1.1", name:"Campos dinámicos por tipo de evento", desc:"Concierto: aforo, escenario, hora límite ruido. Deportivo: disciplina, instalación, árbitros." },
+              { code:"3.1.1.2", name:"Validación de datos en tiempo real", desc:"Errores inline sin recargar página; revisión de conflictos de fecha contra calendario de espacios." }
+            ]
+          },
+          {
+            code:"3.1.2", name:"Adjuntar Requisitos",
+            desc:"Carga estructurada de los documentos exigidos en el Reglamento Municipal de Eventos.",
+            children:[
+              { code:"3.1.2.1", name:"Checklist de documentos obligatorios", desc:"Lista de verificación que se tilda conforme el usuario carga cada documento requerido." },
+              { code:"3.1.2.2", name:"Carga masiva de archivos", desc:"Drag & drop de múltiples archivos simultáneos con barra de progreso individual por archivo." }
+            ]
+          },
+          {
+            code:"3.1.3", name:"Envío y Acuse de Recibo",
+            desc:"Cierre del proceso de solicitud con confirmación oficial que tiene valor legal de presentación.",
+            children:[
+              { code:"3.1.3.1", name:"Número de expediente único", desc:"Código formato MUNI-REC-2025-XXXX generado automáticamente, trazable en toda la plataforma." },
+              { code:"3.1.3.2", name:"Confirmación por correo electrónico", desc:"Email con número de expediente, resumen del trámite y plazo estimado de respuesta." }
+            ]
+          }
+        ]
+      },
+      {
+        code:"3.2", name:"Solicitud de Permisos Comerciales",
+        desc:"Trámite de patente comercial, apertura de negocios y licencias de actividad económica.",
+        children:[
+          {
+            code:"3.2.1", name:"Formulario de Solicitud",
+            desc:"Formulario con clasificación CIIU para correcta asignación del tipo de patente.",
+            children:[
+              { code:"3.2.1.1", name:"Clasificación por actividad económica CIIU", desc:"Selector jerarquizado del código CIIU vinculado a la tasa de patente municipal correspondiente." },
+              { code:"3.2.1.2", name:"Integración con Registro Nacional", desc:"API que autocompletea razón social y representante legal a partir del número de cédula jurídica." }
+            ]
+          },
+          {
+            code:"3.2.2", name:"Adjuntar Requisitos",
+            desc:"Documentación legal y fiscal exigida para la apertura formal de un comercio.",
+            children:[
+              { code:"3.2.2.1", name:"Verificación de cumplimiento CCSS/Hacienda", desc:"Consulta en tiempo real a APIs de CCSS y Tributación para confirmar patrono al día." },
+              { code:"3.2.2.2", name:"Validación de patente vigente", desc:"Verificación de que no existe una patente activa para la misma actividad en la misma dirección." }
+            ]
+          },
+          {
+            code:"3.2.3", name:"Envío y Acuse de Recibo",
+            desc:"Presentación oficial del trámite con valor de tiempo para plazos legales municipales.",
+            children:[
+              { code:"3.2.3.1", name:"Número de expediente único", desc:"Formato MUNI-COM-2025-XXXX; ingresable en plataforma para seguimiento sin iniciar sesión." },
+              { code:"3.2.3.2", name:"Seguimiento en línea del trámite", desc:"Estado en tiempo real: Recibido → En revisión → Inspección → Aprobado/Rechazado." }
+            ]
+          }
+        ]
+      },
+      {
+        code:"3.3", name:"Solicitud de Permisos Residenciales",
+        desc:"Trámite de permisos de construcción, remodelación, demolición y uso de suelo residencial.",
+        children:[
+          {
+            code:"3.3.1", name:"Formulario de Solicitud",
+            desc:"Formulario técnico con datos catastrales y características constructivas del proyecto.",
+            children:[
+              { code:"3.3.1.1", name:"Datos del propietario e inmueble", desc:"Número de finca, plano catastrado, área del terreno y del proyecto; vinculado al catastro nacional." },
+              { code:"3.3.1.2", name:"Planos y especificaciones técnicas", desc:"Upload de planos en formato PDF/DWG con validación de escala mínima y firma del profesional." }
+            ]
+          },
+          {
+            code:"3.3.2", name:"Adjuntar Requisitos",
+            desc:"Documentación técnica y legal exigida por la Ley de Construcciones y el Reglamento Municipal.",
+            children:[
+              { code:"3.3.2.1", name:"Visado de planos del CFIA", desc:"Verificación en API del Colegio Federado de Ingenieros y Arquitectos del número de visado." },
+              { code:"3.3.2.2", name:"Estudio de suelos y uso del terreno", desc:"Adjuntar informe geotécnico y verificación de zonificación según Plan Regulador cantonal." }
+            ]
+          },
+          {
+            code:"3.3.3", name:"Envío y Acuse de Recibo",
+            desc:"Presentación digital con equivalencia legal a la presentación presencial según normativa vigente.",
+            children:[
+              { code:"3.3.3.1", name:"Número de expediente único", desc:"Formato MUNI-CON-2025-XXXX con fecha y hora de presentación oficial sellada digitalmente." },
+              { code:"3.3.3.2", name:"Asignación a inspector municipal", desc:"Asignación automática al inspector de la zona geográfica del proyecto con notificación inmediata." }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    code:"4", name:"Dar Seguimiento al Estado de sus Planes", accent:"#a855f7", branch:4,
+    desc:"Panel de control ciudadano que centraliza el estado de todos los trámites, pagos e incidencias activas en tiempo real.",
+    children:[
+      {
+        code:"4.1", name:"Dashboards",
+        desc:"Vistas visuales ejecutivas del estado actual de la relación ciudadano-municipalidad en todos los ejes.",
+        children:[
+          {
+            code:"4.1.1", name:"Estado de Solicitudes Activas",
+            desc:"Vista kanban y lista de todos los permisos e incidencias en curso del ciudadano.",
+            children:[
+              { code:"4.1.1.1", name:"Vista Kanban de etapas del trámite", desc:"Columnas: Ingresado → En revisión → Pendiente info → Aprobado / Rechazado con drag visual." },
+              { code:"4.1.1.2", name:"Filtros por tipo y estado de solicitud", desc:"Filtros combinables: tipo (recreativo/comercial/residencial), estado, fecha de ingreso, número de expediente." }
+            ]
+          },
+          {
+            code:"4.1.2", name:"Estado de Pagos Pendientes",
+            desc:"Resumen financiero de deudas municipales del ciudadano con indicadores de urgencia.",
+            children:[
+              { code:"4.1.2.1", name:"Resumen de deuda total acumulada", desc:"Monto total en colones con desglose por servicio; destacado en rojo si supera 30 días de mora." },
+              { code:"4.1.2.2", name:"Fechas límite de vencimiento", desc:"Calendario de vencimientos próximos (7 días) con semáforo de urgencia (verde/amarillo/rojo)." }
+            ]
+          },
+          {
+            code:"4.1.3", name:"Alertas y Notificaciones",
+            desc:"Centro de comunicación proactiva de la municipalidad hacia el ciudadano.",
+            children:[
+              { code:"4.1.3.1", name:"Notificaciones push y por correo", desc:"Opt-in por canal (email, SMS, push web) con frecuencia configurable por el usuario." },
+              { code:"4.1.3.2", name:"Centro de notificaciones en plataforma", desc:"Bandeja interna con historial de notificaciones leídas/no leídas; agrupadas por tipo." }
+            ]
+          }
+        ]
+      },
+      {
+        code:"4.2", name:"Historial de Facturas",
+        desc:"Repositorio permanente de todos los comprobantes de pago del ciudadano con capacidades de análisis y descarga.",
+        children:[
+          {
+            code:"4.2.1", name:"Filtro por Fecha y Servicio",
+            desc:"Herramienta de búsqueda y acotación del historial para localizar comprobantes específicos.",
+            children:[
+              { code:"4.2.1.1", name:"Selector de rango de fechas", desc:"DateRangePicker con presets rápidos: este mes, trimestre, año fiscal; máximo 5 años de historial." },
+              { code:"4.2.1.2", name:"Filtro por tipo de servicio", desc:"Multiselect de: agua, electricidad, patente, bienes inmuebles, basura, otros; combina con fechas." }
+            ]
+          },
+          {
+            code:"4.2.2", name:"Descarga en PDF",
+            desc:"Generación bajo demanda de comprobantes con validez legal y firma digital.",
+            children:[
+              { code:"4.2.2.1", name:"Generación de factura electrónica", desc:"XML de factura electrónica según estándar Hacienda CR (versión 4.3) generado en el servidor." },
+              { code:"4.2.2.2", name:"Firma digital del documento", desc:"Firma con certificado digital de la municipalidad vía BCCR (Banco Central de Costa Rica)." }
+            ]
+          },
+          {
+            code:"4.2.3", name:"Resumen de Gasto Mensual",
+            desc:"Análisis visual de la evolución del gasto municipal del ciudadano para planificación financiera personal.",
+            children:[
+              { code:"4.2.3.1", name:"Gráfica de evolución de pagos", desc:"Línea temporal de últimos 12 meses con totales por servicio; tooltip con detalle por mes." },
+              { code:"4.2.3.2", name:"Exportación a Excel/CSV", desc:"Descarga del historial filtrado en .xlsx o .csv para procesamiento externo del ciudadano." }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function buildNode(node, level, accent) {
+  const hasChildren = node.children && node.children.length > 0;
+  const isLeaf = !hasChildren;
+  const ac = node.accent || accent;
+
+  const wrap = document.createElement('div');
+  wrap.className = `node-wrap lvl-${level}`;
+  wrap.dataset.code = node.code;
+  wrap.dataset.branch = node.branch || '';
+  wrap.dataset.name = (node.name || '').toLowerCase();
+  wrap.dataset.fulltext = ((node.name || '') + ' ' + (node.desc || '') + ' ' + node.code).toLowerCase();
+
+  const card = document.createElement('div');
+  card.className = `node-card${isLeaf ? ' leaf' : ''}`;
+  card.style.setProperty('--accent', ac);
+
+  card.innerHTML = `
+    <div class="node-header" onclick="toggleNode(this)">
+      <div class="node-code">${node.code}</div>
+      <div class="node-name">${node.name}</div>
+      <div class="node-meta">
+        <div class="level-badge">N${level}</div>
+        ${!isLeaf ? `<div class="toggle-btn"><span class="chevron">›</span></div>` : ''}
+      </div>
+    </div>
+    ${node.desc ? `<div class="node-desc">${node.desc}</div>` : ''}
+  `;
+
+  wrap.appendChild(card);
+
+  if (hasChildren) {
+    const childContainer = document.createElement('div');
+    childContainer.className = 'node-children';
+    node.children.forEach(child => {
+      childContainer.appendChild(buildNode(child, level + 1, ac));
+    });
+    wrap.appendChild(childContainer);
+  }
+
+  return wrap;
+}
+
+function toggleNode(header) {
+  const card = header.closest('.node-card');
+  card.classList.toggle('open');
+}
+
+function renderTree() {
+  const root = document.getElementById('treeRoot');
+  wbsData.forEach(branch => {
+    const node = buildNode(branch, 1, branch.accent);
+    node.dataset.branch = branch.branch;
+    root.appendChild(node);
+  });
+}
+
+// ── Controls ──────────────────────────────────────────────────────────────────
+function expandAll() {
+  document.querySelectorAll('.node-card:not(.leaf)').forEach(c => c.classList.add('open'));
+}
+
+function collapseAll() {
+  document.querySelectorAll('.node-card').forEach(c => c.classList.remove('open'));
+}
+
+let activeBranch = null;
+function filterBranch(branch, el) {
+  const items = document.querySelectorAll('.node-wrap');
+  if (activeBranch === branch) {
+    activeBranch = null;
+    items.forEach(i => i.classList.remove('hidden'));
+    document.querySelectorAll('.leg-item').forEach(l => l.classList.remove('active'));
+  } else {
+    activeBranch = branch;
+    document.querySelectorAll('.leg-item').forEach(l => l.classList.remove('active'));
+    el.classList.add('active');
+    items.forEach(i => {
+      const b = i.closest('[data-branch]')?.dataset.branch;
+      if (b && b !== String(branch)) i.classList.add('hidden');
+      else i.classList.remove('hidden');
+    });
+  }
+}
+
+function handleSearch(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) {
+    document.querySelectorAll('.node-wrap').forEach(n => n.classList.remove('hidden'));
+    document.querySelectorAll('.node-name').forEach(n => n.innerHTML = n.textContent);
+    return;
+  }
+
+  const allWraps = document.querySelectorAll('.node-wrap');
+  allWraps.forEach(wrap => {
+    const matches = wrap.dataset.fulltext.includes(q);
+    if (matches) {
+      wrap.classList.remove('hidden');
+      // Show parents
+      let parent = wrap.parentElement?.closest('.node-wrap');
+      while (parent) {
+        parent.classList.remove('hidden');
+        parent.querySelector('.node-card')?.classList.add('open');
+        parent = parent.parentElement?.closest('.node-wrap');
+      }
+      // Highlight
+      const nameEl = wrap.querySelector(':scope > .node-card .node-name');
+      if (nameEl) {
+        const text = nameEl.textContent;
+        const re = new RegExp(`(${q})`, 'gi');
+        nameEl.innerHTML = text.replace(re, '<mark class="highlight">$1</mark>');
+      }
+    } else {
+      wrap.classList.add('hidden');
+    }
+  });
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+renderTree();
+// Expand level 1 by default
+document.querySelectorAll('.lvl-1 > .node-card').forEach(c => c.classList.add('open'));
+</script>
+</body>
+</html>
